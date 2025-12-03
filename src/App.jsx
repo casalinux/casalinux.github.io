@@ -81,7 +81,7 @@ function App() {
             Baixar Casa Linux
           </Button>
           <p className="text-green-200 text-sm mt-4 text-center">
-            Versão 2025.2 - Gratuito e Open Source
+            Versão 2026 - Gratuito e Open Source
           </p>
         </div>
 
@@ -114,7 +114,7 @@ function App() {
             Feito com ❤️ para a comunidade brasileira
           </p>
           <p className="text-green-400 text-xs mt-2">
-            © 2025 Casa Linux - Todos os direitos reservados
+            © 2026 Casa Linux - Todos os direitos reservados
           </p>
         </div>
       </div>
