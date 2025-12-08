@@ -4,14 +4,23 @@
 
 ## 🇧🇷 Sobre o Casa Linux
 
-Casa Linux é uma distribuição Linux brasileira desenvolvida com foco na simplicidade, performance e inovação. Nossa missão é oferecer uma experiência única e intuitiva para a comunidade brasileira.
+Casa Linux é uma remasterização brasileira que evoluiu para um **Debian Híbrido** (Stable, Testing e Sid), oferecendo a pureza e a estabilidade do Debian com a vanguarda das versões mais recentes. Com configurações de segurança aprimoradas para atualizações seguras e um foco renovado na experiência do usuário, o Casa Linux entrega um sistema operacional robusto, intuitivo e desenvolvido com carinho para a comunidade brasileira.
 
 ## 🌟 Características
 
-- **Interface Moderna**: Design limpo e intuitivo
-- **Terminal Avançado**: Ferramentas poderosas para desenvolvedores
-- **Configuração Fácil**: Setup simplificado para iniciantes
-- **Sustentável**: Otimizado para baixo consumo de recursos
+- **GNOME Integrado**: Experiência de desktop moderna e intuitiva
+- **Debian Puro**: Baseado na pureza e estabilidade do Debian
+- **Segurança Aprimorada**: Configurações de segurança para atualizações seguras
+- **Configuração Fácil**: Setup simplificado para iniciantes e usuários avançados
+- **Híbrido (Stable, Testing, Sid)**: Acesso a estabilidade e inovação
+
+## 🎨 Design e Cores
+
+O site utiliza as cores oficiais do Debian e elementos visuais do GNOME para refletir a identidade visual da distribuição:
+
+- **Cor Primária**: Vermelho Debian (#d70a53) - Representa a identidade visual do Debian
+- **Cores Secundárias**: Tons de cinza escuro (slate) - Inspirados no design do GNOME
+- **Paleta Neutra**: Fundo escuro com acentos vermelhos para melhor legibilidade
 
 ## 🚀 Tecnologias Utilizadas
 
@@ -22,6 +31,7 @@ Este site foi desenvolvido com:
 - **Tailwind CSS** - Framework CSS utilitário
 - **Lucide React** - Ícones modernos
 - **Shadcn/ui** - Componentes de UI
+- **Tailwind CSS v4** - Com suporte a cores customizadas
 
 ## 📦 Instalação e Desenvolvimento
 
@@ -34,10 +44,10 @@ Este site foi desenvolvido com:
 
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/casa-linux-site.git
+git clone https://github.com/casalinux/casalinux.github.io.git
 
 # Entre no diretório
-cd casa-linux-site
+cd casalinux.github.io
 
 # Instale as dependências
 pnpm install
@@ -61,19 +71,18 @@ pnpm run preview
 ## 📁 Estrutura do Projeto
 
 ```
-casa-linux-site/
+casalinux.github.io/
 ├── public/                 # Arquivos públicos
 ├── src/
 │   ├── assets/            # Imagens e recursos
 │   ├── components/        # Componentes React
 │   │   └── ui/           # Componentes de UI
 │   ├── App.jsx           # Componente principal
-│   ├── App.css           # Estilos principais
+│   ├── App.css           # Estilos principais (Tailwind CSS)
 │   ├── index.css         # Estilos globais
 │   └── main.jsx          # Ponto de entrada
 ├── index.html            # Template HTML
 ├── package.json          # Dependências e scripts
-├── tailwind.config.js    # Configuração do Tailwind
 ├── vite.config.js        # Configuração do Vite
 └── README.md             # Este arquivo
 ```
@@ -113,10 +122,13 @@ Contribuições são sempre bem-vindas! Para contribuir:
 
 ## 📞 Contato
 
-- Website: [Casa Linux](https://seu-site.com)
+- Website: [Casa Linux](https://casalinux.github.io)
+- Blog: [Casa Linux Blog](https://casalinuxos.blogspot.com/)
 - Download: [Google Drive](https://drive.google.com/drive/folders/1TGjBe_jMx4FmhoJRDxMIaRISrmdm1YLL?usp=sharing)
+- YouTube: [@CasaLinux](https://www.youtube.com/@CasaLinux)
+- Email: casalinuxos@gmail.com
 
 ---
 
-Feito com ❤️ para a comunidade brasileira
+Feito com ❤️ para a comunidade brasileira | Inspirado pela pureza e estabilidade do Debian | Integrado com GNOME
 
