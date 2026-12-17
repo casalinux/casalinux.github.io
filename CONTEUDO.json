@@ -1,0 +1,13 @@
+{
+  "brand": "Debian Home OS 2027",
+  "eyebrow": "UMA EXPERIÊNCIA DEBIAN FEITA PARA CASA",
+  "headline": "Tecnologia atual.\nSimplicidade e conforto.",
+  "intro": "Um sistema operacional completo, acolhedor e pronto para o dia a dia. Conheça uma nova forma de viver o Debian em casa.",
+  "aboutTitle": "O melhor do Debian, com um jeito mais simples.",
+  "aboutText": "O Debian Home OS 2027 é um sistema baseado no Debian, pensado para tornar a tecnologia Linux mais acessível e confortável. Com uma base híbrida Debian Testing/Unstable (Sid) e um controle cuidadoso de atualizações, o projeto busca acompanhar tecnologias recentes sem abrir mão de uma experiência confiável.",
+  "experienceText": "Uma interface organizada, uma seleção equilibrada de programas e recursos para trabalhar, estudar, navegar, jogar e aproveitar a casa — sem exigir conhecimentos avançados ou manutenção constante.",
+  "kernel": "Linux Kernel 7.3.8+deb14-amd64",
+  "desktop": "GNOME Shell 51.0",
+  "downloadUrl": "https://drive.google.com/drive/folders/1TGjBe_jMx4FmhoJRDxMIaRISrmdm1YLL?usp=sharing",
+  "downloadLabel": "Baixar o sistema"
+}
