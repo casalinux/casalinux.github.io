@@ -1,137 +1,48 @@
-import { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button.jsx'
-import { Download, Monitor, Terminal, Settings, Shield, Globe, BookOpen, Mail, Youtube } from 'lucide-react'
-import casaLinuxLogo from './assets/Casa_Linux_1.0.png'
+import { useEffect, useState } from 'react'
+import { ArrowDown, ArrowRight, BookOpen, Check, ChevronRight, Download, ExternalLink, FileUp, Globe, ImagePlus, Laptop, Menu, Monitor, Save, Settings2, ShieldCheck, Upload, X } from 'lucide-react'
 import './App.css'
 
-function App() {
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
-
-  const handleDownload = () => {
-    window.open('https://drive.google.com/drive/folders/1TGjBe_jMx4FmhoJRDxMIaRISrmdm1YLL?usp=sharing', '_blank' )
-  }
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 relative overflow-hidden">
-      {/* Background Pattern - Debian inspired */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-10 left-10 w-32 h-32 border-2 border-red-500 rounded-full"></div>
-        <div className="absolute top-40 right-20 w-24 h-24 border-2 border-red-400 rounded-lg rotate-45"></div>
-        <div className="absolute bottom-20 left-1/4 w-16 h-16 border-2 border-red-600 rounded-full"></div>
-        <div className="absolute bottom-40 right-1/3 w-20 h-20 border-2 border-red-500 rounded-lg rotate-12"></div>
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-8">
-        {/* Logo Section */}
-        <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="flex flex-col items-center mb-8">
-            <img 
-              src={casaLinuxLogo} 
-              alt="Casa Linux Logo" 
-              className="w-80 h-80 md:w-96 md:h-96 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-        </div>
-
-        {/* Title and Description */}
-        <div className={`text-center mb-12 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-            Casa Linux
-          </h1>
-          <p className="text-xl md:text-2xl text-slate-200 mb-4 max-w-3xl mx-auto leading-relaxed font-semibold">
-            A remasterização brasileira que evoluiu para um <span className="text-red-400">Debian Híbrido</span> (Stable, Testing e Sid)
-          </p>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto mb-4">
-            Oferecendo a <span className="text-red-300 font-semibold">pureza</span> e a <span className="text-red-300 font-semibold">estabilidade</span> do Debian com a vanguarda das versões mais recentes
-          </p>
-          <p className="text-base text-slate-400 max-w-2xl mx-auto">
-            Com configurações de segurança aprimoradas para atualizações seguras e um foco renovado na experiência do usuário, o Casa Linux entrega um sistema operacional robusto, intuitivo e desenvolvido com carinho para a comunidade brasileira.
-          </p>
-        </div>
-
-        {/* Features */}
-        <div className={`grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="flex flex-col items-center text-center p-4 bg-white/5 backdrop-blur-sm rounded-xl hover:bg-red-500/10 transition-all duration-300 hover:scale-105 border border-slate-700 hover:border-red-500/50">
-            <Monitor className="w-8 h-8 text-red-400 mb-2" />
-            <span className="text-white text-sm font-medium">GNOME Integrado</span>
-          </div>
-          <div className="flex flex-col items-center text-center p-4 bg-white/5 backdrop-blur-sm rounded-xl hover:bg-red-500/10 transition-all duration-300 hover:scale-105 border border-slate-700 hover:border-red-500/50">
-            <Terminal className="w-8 h-8 text-red-400 mb-2" />
-            <span className="text-white text-sm font-medium">Debian Puro</span>
-          </div>
-          <div className="flex flex-col items-center text-center p-4 bg-white/5 backdrop-blur-sm rounded-xl hover:bg-red-500/10 transition-all duration-300 hover:scale-105 border border-slate-700 hover:border-red-500/50">
-            <Shield className="w-8 h-8 text-red-400 mb-2" />
-            <span className="text-white text-sm font-medium">Segurança Aprimorada</span>
-          </div>
-          <div className="flex flex-col items-center text-center p-4 bg-white/5 backdrop-blur-sm rounded-xl hover:bg-red-500/10 transition-all duration-300 hover:scale-105 border border-slate-700 hover:border-red-500/50">
-            <Settings className="w-8 h-8 text-red-400 mb-2" />
-            <span className="text-white text-sm font-medium">Configuração Fácil</span>
-          </div>
-        </div>
-
-        {/* Download Button */}
-        <div className={`transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <Button 
-            onClick={handleDownload}
-            className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-4 px-8 rounded-full text-lg shadow-2xl hover:shadow-red-500/25 transition-all duration-300 hover:scale-105 transform"
-          >
-            <Download className="w-6 h-6 mr-3" />
-            Baixar Casa Linux
-          </Button>
-          <p className="text-slate-400 text-sm mt-4 text-center">
-            Versão 2026 - Gratuito e Open Source | Debian Híbrido (Stable, Testing, Sid)
-          </p>
-        </div>
-
-        {/* Footer */}
-        <div className={`mt-16 text-center transition-all duration-1000 delay-900 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="flex flex-col md:flex-row justify-center items-center gap-4 mb-4">
-            <a href="https://casalinuxos.blogspot.com/" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors duration-200 flex items-center">
-              <BookOpen className="w-5 h-5 mr-2" />
-              Blog Casa Linux
-            </a>
-            <a href="https://casalinux.github.io/" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors duration-200 flex items-center">
-              <Globe className="w-5 h-5 mr-2" />
-              Site Oficial
-            </a>
-            <a href="https://www.youtube.com/@CasaLinux" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors duration-200 flex items-center">
-              <Youtube className="w-5 h-5 mr-2" />
-              Canal no YouTube
-            </a>
-          </div>
-          <div className="flex flex-col items-center gap-2 mb-4">
-            <p className="text-red-400 text-sm flex items-center">
-              <Mail className="w-4 h-4 mr-2" />
-              Contato: <a href="mailto:casalinuxos@gmail.com" className="underline ml-1">casalinuxos@gmail.com</a>
-            </p>
-            <p className="text-red-400 text-sm">
-              Professor Fábio Dias Silveira / Contato: <a href="mailto:fabio140185@gmail.com" className="underline">fabio140185@gmail.com</a>
-            </p>
-          </div>
-          <p className="text-red-400 text-sm">
-            Feito com ❤️ para a comunidade brasileira
-          </p>
-          <p className="text-red-500 text-xs mt-2">
-            © 2026 Casa Linux - Todos os direitos reservados
-          </p>
-          <p className="text-slate-500 text-xs mt-4">
-            Inspirado pela pureza e estabilidade do Debian | Integrado com GNOME
-          </p>
-        </div>
-      </div>
-
-      {/* Floating Elements - Debian red inspired */}
-      <div className="absolute top-1/4 left-8 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-      <div className="absolute top-1/3 right-12 w-3 h-3 bg-red-400 rounded-full animate-pulse delay-1000"></div>
-      <div className="absolute bottom-1/4 left-1/5 w-2 h-2 bg-red-600 rounded-full animate-pulse delay-500"></div>
-      <div className="absolute bottom-1/3 right-1/4 w-3 h-3 bg-red-500 rounded-full animate-pulse delay-1500"></div>
-    </div>
-   )
+const INITIAL = {
+  brand: 'Debian Home OS 2027', eyebrow: 'UMA EXPERIÊNCIA DEBIAN FEITA PARA CASA', headline: 'Tecnologia atual.\nSimplicidade e conforto.',
+  intro: 'Um sistema operacional completo, acolhedor e pronto para o dia a dia. Conheça uma nova forma de viver o Debian em casa.',
+  aboutTitle: 'O melhor do Debian, com um jeito mais simples.',
+  aboutText: 'O Debian Home OS 2027 é um sistema baseado no Debian, pensado para tornar a tecnologia Linux mais acessível e confortável. Com uma base híbrida Debian Testing/Unstable (Sid) e um controle cuidadoso de atualizações, o projeto busca acompanhar tecnologias recentes sem abrir mão de uma experiência confiável.',
+  experienceText: 'Uma interface organizada, uma seleção equilibrada de programas e recursos para trabalhar, estudar, navegar, jogar e aproveitar a casa — sem exigir conhecimentos avançados ou manutenção constante.',
+  kernel: 'Linux Kernel 7.3.8+deb14-amd64', desktop: 'GNOME Shell 51.0',
+  downloadUrl: 'https://drive.google.com/drive/folders/1TGjBe_jMx4FmhoJRDxMIaRISrmdm1YLL?usp=sharing', downloadLabel: 'Baixar o sistema',
+  image1: '', image2: '', image3: '', logo: '/media/default-logo.png', image1Alt: 'Área de trabalho do Debian Home OS', image2Alt: 'Aplicativos organizados para o dia a dia', image3Alt: 'Um sistema confortável para sua casa'
+}
+const readSaved = () => { try { const raw = localStorage.getItem('homeos-preview'); return raw ? { ...INITIAL, ...JSON.parse(raw) } : null } catch { return null } }
+function Site() {
+  const [data, setData] = useState(new URLSearchParams(window.location.search).has('preview') ? (readSaved() || INITIAL) : INITIAL)
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => { if (new URLSearchParams(window.location.search).has('preview') && readSaved()) return; fetch(`${import.meta.env.BASE_URL}site-content.json`).then(r => r.ok ? r.json() : INITIAL).then(v => setData({ ...INITIAL, ...v })).catch(() => {}) }, [])
+  return <div className="site">
+    <header className="topbar"><a className="brand" href="#inicio"><span className="brand-mark"><img src={data.logo || '/media/default-logo.png'} alt="" /></span><span>{data.brand}</span></a><button className="mobile-menu" aria-label="Abrir menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button><nav className={menuOpen ? 'nav open' : 'nav'}><a href="#sobre" onClick={() => setMenuOpen(false)}>Sobre o sistema</a><a href="#recursos" onClick={() => setMenuOpen(false)}>Recursos</a><a href="#imagens" onClick={() => setMenuOpen(false)}>Galeria</a><a className="nav-download" href={data.downloadUrl} target="_blank" rel="noreferrer">Download <ArrowRight size={16}/></a></nav></header>
+    <main><section id="inicio" className="hero"><div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot"/>{data.eyebrow}</div><h1>{data.headline.split('\n').map((s,i)=><span key={i}>{s}{i===0&&<br/>}</span>)}</h1><p className="hero-intro">{data.intro}</p><div className="hero-actions"><a className="button-primary" href={data.downloadUrl} target="_blank" rel="noreferrer"><Download size={18}/>{data.downloadLabel}<ArrowRight size={17}/></a><a className="button-link" href="#sobre">Conheça o projeto <ChevronRight size={16}/></a></div><div className="hero-proof"><span><ShieldCheck size={17}/> Base Debian</span><i/><span><Monitor size={17}/> GNOME integrado</span><i/><span>Gratuito e livre</span></div></div><div className="hero-art"><div className="sun-disc"/><div className="leaf leaf-one"/><div className="leaf leaf-two"/><div className="screen-frame"><div className="screen-top"><span/><span/><span/><small>Debian Home OS</small></div><img src={data.image1 || '/media/default-logo.png'} alt={data.image1Alt}/><div className="screen-dock"><b/><b/><b/><b/><b/></div></div><div className="floating-note"><span className="note-icon"><Laptop size={20}/></span><span><b>Feito para sua casa</b><small>Simples desde o primeiro dia</small></span><Check size={18} className="note-check"/></div><div className="hero-caption">DEBIAN · GNOME · LIBERDADE</div></div><a className="scroll-hint" href="#sobre"><ArrowDown size={15}/> role para conhecer</a></section>
+    <section className="quick-facts"><div><span>BASE DO SISTEMA</span><b>Debian Testing / Sid</b></div><div><span>AMBIENTE GRÁFICO</span><b>{data.desktop}</b></div><div><span>FOCO DO PROJETO</span><b>Conforto para o dia a dia</b></div></section>
+    <section id="sobre" className="about section-wrap"><div className="section-label"><span>01</span> SOBRE O PROJETO</div><div className="about-grid"><h2>{data.aboutTitle}</h2><div><p>{data.aboutText}</p><p>{data.experienceText}</p><a className="text-link" href={data.downloadUrl} target="_blank" rel="noreferrer">Experimente o Debian Home OS <ArrowRight size={16}/></a></div></div></section>
+    <section id="recursos" className="features section-wrap"><div className="section-label"><span>02</span> PENSADO PARA VOCÊ</div><div className="feature-heading"><h2>Pronto para acompanhar<br/>a vida de todos os dias.</h2><p>Uma experiência completa, sem complicação e sem excesso.</p></div><div className="feature-grid"><article><div className="feature-icon"><Monitor/></div><h3>Uma interface acolhedora</h3><p>GNOME personalizado, organização clara, transparências sutis e acesso fácil aos seus aplicativos.</p></article><article><div className="feature-icon yellow"><Settings2/></div><h3>Atualizações com cuidado</h3><p>Base atualizada com uma proposta de integração cuidadosa para reduzir conflitos e riscos desnecessários.</p></article><article><div className="feature-icon"><Laptop/></div><h3>Completo desde o início</h3><p>Ferramentas para navegar, trabalhar, estudar, jogar, comunicar e aproveitar seus dispositivos.</p></article><article><div className="feature-icon yellow"><ShieldCheck/></div><h3>Mais liberdade, menos manutenção</h3><p>Uma alternativa aberta e acessível, feita para usar o computador sem precisar ser especialista.</p></article></div></section>
+    <section id="imagens" className="gallery section-wrap"><div className="section-label"><span>03</span> UM OLHAR POR DENTRO</div><div className="gallery-heading"><h2>Seu computador.<br/>Do seu jeito.</h2><p>Uma experiência limpa, organizada e confortável em cada detalhe.</p></div><div className="gallery-grid"><figure className="gallery-main"><img src={data.image1 || '/media/default-logo.png'} alt={data.image1Alt}/><figcaption><span>01</span> Uma área de trabalho para chamar de sua</figcaption></figure><figure><img src={data.image2 || '/media/default-logo.png'} alt={data.image2Alt}/><figcaption><span>02</span> Aplicativos em harmonia</figcaption></figure><figure><img src={data.image3 || '/media/default-logo.png'} alt={data.image3Alt}/><figcaption><span>03</span> Liberdade para fazer mais</figcaption></figure></div></section>
+    <section className="specs section-wrap"><div className="specs-copy"><div className="section-label"><span>04</span> TECNOLOGIA ATUAL</div><h2>Uma base sólida,<br/>pronta para avançar.</h2><p>Componentes modernos e suporte a tecnologias e hardwares recentes, combinados com uma experiência simples e bem cuidada.</p><a className="text-link" href="https://www.debian.org/" target="_blank" rel="noreferrer">Saiba mais sobre o Debian <ExternalLink size={15}/></a></div><div className="spec-card"><div><span>KERNEL</span><b>{data.kernel}</b></div><div><span>AMBIENTE GRÁFICO</span><b>{data.desktop}</b></div><div><span>BASE</span><b>Debian Testing / Unstable (Sid)</b></div></div></section>
+    <section className="download-banner"><div className="banner-mark">D</div><div><span>DEBIAN HOME OS 2027</span><h2>Um jeito mais confortável<br/>de usar o computador.</h2><p>Tecnologia atual, simplicidade e conforto para sua casa.</p></div><a className="button-light" href={data.downloadUrl} target="_blank" rel="noreferrer"><Download size={18}/>{data.downloadLabel}<ArrowRight size={17}/></a></section></main>
+    <footer className="footer"><a className="brand" href="#inicio"><span className="brand-mark"><img src={data.logo || '/media/default-logo.png'} alt="" /></span><span>{data.brand}</span></a><p>Tecnologia atual. Simplicidade e conforto para sua casa.</p><div className="footer-links"><a href="https://casalinuxos.blogspot.com/" target="_blank" rel="noreferrer"><BookOpen size={15}/> Blog</a><a href="https://www.youtube.com/@CasaLinux" target="_blank" rel="noreferrer"><Globe size={15}/> YouTube</a><a href="mailto:casalinuxos@gmail.com">Contato</a><a href="?admin=1" className="admin-entry">Administração</a></div><small>© 2027 Debian Home OS · Projeto independente baseado em Debian</small></footer>
+  </div>
 }
 
-export default App
+const fields = [
+  ['brand','Nome da marca'],['eyebrow','Chamada acima do título'],['headline','Título principal (use uma linha por frase)'],['intro','Texto de apresentação'],['aboutTitle','Título sobre o projeto'],['aboutText','Sobre o sistema'],['experienceText','Experiência de uso'],['kernel','Versão do kernel'],['desktop','Ambiente gráfico'],['downloadLabel','Texto do botão de download'],['downloadUrl','Link para baixar o sistema'],['image1Alt','Descrição acessível da imagem 1'],['image2Alt','Descrição acessível da imagem 2'],['image3Alt','Descrição acessível da imagem 3']
+]
+function Admin() {
+  const [data,setData]=useState(INITIAL); const [ready,setReady]=useState(false); const [notice,setNotice]=useState('')
+  useEffect(()=>{const saved=readSaved(); if(saved){setData(saved);setReady(true);return} fetch(`${import.meta.env.BASE_URL}site-content.json`).then(r=>r.ok?r.json():INITIAL).then(v=>{setData({...INITIAL,...v});setReady(true)}).catch(()=>setReady(true))},[])
+  const update=(k,v)=>setData(d=>({...d,[k]:v}))
+  const upload=(key,file)=>{if(!file)return;if(file.size>15*1024*1024){setNotice('A imagem precisa ter até 15 MB.');return}const reader=new FileReader();reader.onload=()=>{update(key,reader.result);setNotice('Imagem carregada. Salve as alterações para ver a prévia.')};reader.readAsDataURL(file)}
+  const save=()=>{localStorage.setItem('homeos-preview',JSON.stringify(data));setNotice('Prévia salva neste navegador. Para publicar, baixe o conteúdo e atualize o arquivo no GitHub.')}
+  const download=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='site-content.json';a.click();URL.revokeObjectURL(a.href);setNotice('Arquivo baixado. Envie-o para a pasta public/ do repositório no GitHub.')}
+  const loadFile=file=>{if(!file)return;const reader=new FileReader();reader.onload=()=>{try{setData({...INITIAL,...JSON.parse(reader.result)});setNotice('Conteúdo carregado. Clique em Salvar para ver a prévia.')}catch{setNotice('Não foi possível ler esse arquivo JSON.')}};reader.readAsText(file)}
+  const reset=()=>{if(confirm('Restaurar todos os textos e imagens padrão?')){setData(INITIAL);localStorage.removeItem('homeos-preview');setNotice('Conteúdo padrão restaurado neste navegador.')}}
+  return <div className="admin-page"><header className="admin-header"><a href="/" className="admin-back">← Voltar ao site</a><div className="admin-header-title"><span className="admin-logo"><Settings2/></span><div><small>PAINEL DO SITE</small><h1>Administração</h1></div></div><span className="saved-badge"><span/> Edição visual</span></header><main className="admin-layout"><aside className="admin-aside"><span className="admin-step">EDIÇÃO DO CONTEÚDO</span><h2>Seu site, atualizado sem mexer em código.</h2><p>Edite textos, adicione fotos e escolha o logo. Salve uma prévia ou baixe o arquivo para publicar no GitHub.</p><div className="admin-tip"><b>Como as alterações aparecem no site?</b><p>Este painel não altera o GitHub sozinho. Depois de baixar o arquivo, envie <code>site-content.json</code> para a pasta <code>public/</code> do repositório e confirme a alteração. O GitHub Pages atualiza o site automaticamente.</p></div><div className="admin-aside-footer"><ShieldCheck size={17}/> Suas imagens ficam dentro do arquivo de conteúdo.</div></aside><section className="admin-form-wrap"><div className="admin-toolbar"><div><span className="admin-step">CONTEÚDO DA PÁGINA INICIAL</span><h2>Editar conteúdo</h2></div><button className="import-btn" onClick={()=>document.getElementById('json-import').click()}><FileUp size={16}/> Importar arquivo</button><input id="json-import" type="file" accept="application/json,.json" hidden onChange={e=>loadFile(e.target.files?.[0])}/></div>{!ready&&<p>Carregando conteúdo…</p>}<div className="admin-card"><h3><span>01</span> Textos principais</h3><div className="form-grid">{fields.slice(0,7).map(([key,label])=><label className={['aboutText','experienceText'].includes(key)?'full-width':''} key={key}>{label}{['intro','aboutText','experienceText'].includes(key)?<textarea rows={key==='aboutText'?4:3} value={data[key]||''} onChange={e=>update(key,e.target.value)}/>:<input value={data[key]||''} onChange={e=>update(key,e.target.value)}/>}</label>)}</div></div><div className="admin-card"><h3><span>02</span> Sistema e download</h3><div className="form-grid">{fields.slice(7,11).map(([key,label])=><label key={key}>{label}<input value={data[key]||''} onChange={e=>update(key,e.target.value)}/></label>)}</div></div><div className="admin-card"><h3><span>03</span> Logo e imagens da página</h3><p className="card-description">Escolha arquivos do seu computador. São aceitos JPG, PNG, WebP e outros formatos comuns (máximo de 15 MB por imagem).</p><div className="upload-grid"><ImageField title="Logo do site" help="Marca que aparece no cabeçalho e rodapé" value={data.logo} onChange={f=>upload('logo',f)}/><ImageField title="Imagem de destaque" help="Imagem grande da abertura do site" value={data.image1} onChange={f=>upload('image1',f)}/><ImageField title="Imagem da galeria 2" help="Segunda imagem da galeria" value={data.image2} onChange={f=>upload('image2',f)}/><ImageField title="Imagem da galeria 3" help="Terceira imagem da galeria" value={data.image3} onChange={f=>upload('image3',f)}/></div><div className="form-grid alt-grid">{fields.slice(11).map(([key,label])=><label key={key}>{label}<input value={data[key]||''} onChange={e=>update(key,e.target.value)}/></label>)}</div></div><div className="admin-actions"><button className="admin-save" onClick={save}><Save size={17}/> Salvar prévia</button><a className="admin-export" href="/?preview=1" target="_blank" rel="noreferrer"><Globe size={17}/> Ver prévia</a><button className="admin-export" onClick={download}><Download size={17}/> Baixar conteúdo para o GitHub</button><button className="admin-reset" onClick={reset}>Restaurar padrão</button></div>{notice&&<p className="admin-notice" role="status">{notice}</p>}<div className="publish-note"><b>Publicação em 3 passos</b><ol><li>Baixe o arquivo <code>site-content.json</code> acima.</li><li>No GitHub, abra a pasta <code>public</code> do repositório e envie/substitua <code>site-content.json</code>.</li><li>Confirme a alteração (Commit changes). O site é publicado pelo fluxo já configurado.</li></ol></div></section></main></div>
+}
+function ImageField({title,help,value,onChange}) { return <label className="image-field"><span className="image-preview">{value?<img src={value} alt="Prévia"/>:<ImagePlus/>}</span><span className="image-meta"><b>{title}</b><small>{help}</small><span className="choose-file"><Upload size={14}/> Escolher imagem</span></span><input type="file" accept="image/*" hidden onChange={e=>onChange(e.target.files?.[0])}/></label> }
+export default function App(){return new URLSearchParams(window.location.search).has('admin')?<Admin/>:<Site/>}
